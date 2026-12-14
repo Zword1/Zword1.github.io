@@ -44,10 +44,14 @@
 
 <main>
     <!-- Letter Counter -->
-    <div class="letter-counter">
-        <p><strong>Letters Sent</strong></p>
-        <p id="letterCount">0</p>
+   <div class="counter-container">
+    <h2>Letters Sent</h2>
+    <div id="letterCounter" class="split-flap"
+         aria-label="0" aria-live="polite">
+        <span class="flap-digit">0</span>
     </div>
+</div>
+
 
     <!-- Start Giving Button -->
     <button id="startGiving">Start Giving</button>
