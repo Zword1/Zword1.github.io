@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const paymentContainer = document.getElementById("payment-container");
     const paymentForm = document.getElementById("paymentForm");
     const emailInput = document.getElementById("email");
-    const letterCountDisplay = document.getElementById("letterCount");
+    //const letterCountDisplay = document.getElementById("letterCount");
+    const letterCountDisplay = updateSplitFlapCounter(count);
     const cardErrors = document.getElementById("card-errors");
     
     // Light and Dark themes
@@ -111,6 +112,81 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Failed to fetch letter count", error);
         }
     }
+
+// Letter Counter Animation     
+let previousCounterValue = null;
+
+function updateSplitFlapCounter(newValue) {
+    const counter = document.getElementById("letterCounter");
+
+    if (!counter) return;
+
+    const newNumber = Math.max(
+        0,
+        Math.floor(Number(newValue) || 0)
+    ).toString();
+
+    const oldNumber = previousCounterValue;
+
+    // Set the initial display without animation
+    if (oldNumber === null) {
+        counter.innerHTML = "";
+
+        for (const digit of newNumber) {
+            const span = document.createElement("span");
+            span.className = "flap-digit";
+            span.textContent = digit;
+            counter.appendChild(span);
+        }
+
+        previousCounterValue = newNumber;
+        counter.setAttribute("aria-label", newNumber);
+        return;
+    }
+
+    const oldDigits = oldNumber.split("");
+    const newDigits = newNumber.split("");
+
+    // Rebuild if the number gains or loses a digit
+    if (oldDigits.length !== newDigits.length) {
+        counter.innerHTML = "";
+
+        for (const digit of newDigits) {
+            const span = document.createElement("span");
+            span.className = "flap-digit";
+            span.textContent = digit;
+            counter.appendChild(span);
+        }
+
+        previousCounterValue = newNumber;
+        counter.setAttribute("aria-label", newNumber);
+        return;
+    }
+
+    const digitElements = counter.querySelectorAll(".flap-digit");
+
+    newDigits.forEach((digit, index) => {
+        if (oldDigits[index] !== digit) {
+            const element = digitElements[index];
+
+            element.textContent = digit;
+            element.classList.remove("flipping");
+
+            // Restart animation
+            void element.offsetWidth;
+
+            element.classList.add("flipping");
+
+            element.addEventListener("animationend", () => {
+                element.classList.remove("flipping");
+            }, { once: true });
+        }
+    });
+
+    previousCounterValue = newNumber;
+    counter.setAttribute("aria-label", newNumber);
+}
+
 
     // Submit payment form
     paymentForm.addEventListener("submit", async (e) => {
