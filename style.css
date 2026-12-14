@@ -200,10 +200,108 @@ button:hover {
 }
 
 /* Letter Counter */
-.letter-counter {
+/*.letter-counter {
     margin: 2rem auto;
     font-size: 1.5rem;
+}*?
+
+/* SPLIT-FLAP Letter Counter */
+
+.split-flap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 15px auto;
+    perspective: 500px;
 }
+
+.flap-digit {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 48px;
+    height: 65px;
+
+    background: #202020;
+    color: #ffffff;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 42px;
+    font-weight: bold;
+
+    border-radius: 5px;
+    border: 1px solid #444;
+
+    box-shadow: 0 4px 7px rgba(0,0,0,0.3);
+
+    overflow: hidden;
+}
+
+/* Horizontal split across the middle */
+.flap-digit::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: #080808;
+    z-index: 2;
+}
+
+/* Small mechanical side details */
+.flap-digit::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(255,255,255,0.12);
+    z-index: 3;
+}
+
+.flap-digit.flipping {
+    animation: flapFlip 0.55s ease-in-out;
+}
+
+@keyframes flapFlip {
+    0% {
+        transform: rotateX(0deg);
+    }
+    45% {
+        transform: rotateX(-90deg);
+    }
+    55% {
+        transform: rotateX(-90deg);
+    }
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+/* Mobile sizing */
+@media (max-width: 480px) {
+    .flap-digit {
+        width: 36px;
+        height: 50px;
+        font-size: 32px;
+    }
+
+    .split-flap {
+        gap: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flap-digit.flipping {
+        animation: none;
+    }
+}
+
 
 /* Payment Form Container */
 #payment-container {
